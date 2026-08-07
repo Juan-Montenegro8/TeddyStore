@@ -4,59 +4,59 @@
 
 <head>
 
-<meta charset="UTF-8">
+    <meta charset="UTF-8">
 
-<title>Pedidos</title>
+    <title>Pedidos</title>
 
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
 
-<link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/style.css">
 
 </head>
 
 <body>
 
-<div class="container py-5">
+    <div class="container py-5">
 
-<h2 class="mb-4">
+        <h2 class="mb-4">
 
-Pedidos
+            Pedidos
 
-</h2>
+        </h2>
 
-<div class="table-responsive">
+        <div class="table-responsive">
 
-<table class="table table-bordered">
+            <table class="table table-bordered">
 
-<thead>
+                <thead>
 
-<tr>
+                    <tr>
 
-<th>#</th>
+                        <th>#</th>
 
-<th>Cliente</th>
+                        <th>Cliente</th>
 
-<th>Total</th>
+                        <th>Total</th>
 
-<th>Estado</th>
+                        <th>Estado</th>
 
-<th>Fecha</th>
+                        <th>Fecha</th>
 
-</tr>
+                    </tr>
 
-</thead>
+                </thead>
 
-<tbody id="tablaPedidos">
+                <tbody id="tablaPedidos">
 
-</tbody>
+                </tbody>
 
-</table>
+            </table>
 
-</div>
+        </div>
 
-</div>
+    </div>
 
-<script src="../assets/js/admin_pedidos.js"></script>
+    <script src="../assets/js/admin_pedidos.js"></script>
 
 </body>
 

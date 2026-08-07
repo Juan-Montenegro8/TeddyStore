@@ -5,7 +5,7 @@ $db = "teddy_store";
 $user = "root";
 $password = "";
 
-try{
+try {
 
     $conexion = new PDO(
         "mysql:host=$host;dbname=$db;charset=utf8",
@@ -15,8 +15,8 @@ try{
 
     $conexion->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
-}catch(PDOException $e){
+} catch (PDOException $e) {
 
-    die("Error de conexión: ".$e->getMessage());
+    die("Error de conexión: " . $e->getMessage());
 
 }

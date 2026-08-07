@@ -17,6 +17,6 @@ $relacionados = $productoController->relacionados(
 );
 
 echo json_encode([
-    "producto"=>$producto,
-    "relacionados"=>$relacionados
+    "producto" => $producto,
+    "relacionados" => $relacionados
 ]);

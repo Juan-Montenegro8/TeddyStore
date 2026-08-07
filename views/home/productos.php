@@ -22,55 +22,46 @@
 
     <div class="row">
 
-        <?php foreach($productos as $producto){ ?>
+        <?php foreach ($productos as $producto) { ?>
 
-        <div class="col-lg-3 col-md-6 mb-4">
+            <div class="col-lg-3 col-md-6 mb-4">
 
-            <div class="card producto h-100">
+                <div class="card producto h-100">
 
-                <span class="badge bg-danger position-absolute m-2">
+                    <span class="badge bg-danger position-absolute m-2">
 
-                    Nuevo
+                        Nuevo
 
-                </span>
+                    </span>
 
-                <img
-                    src="uploads/productos/<?=$producto['imagen']?>"
-                    class="card-img-top">
+                    <img src="uploads/productos/<?= $producto['imagen'] ?>" class="card-img-top">
 
-                <div class="card-body text-center">
+                    <div class="card-body text-center">
 
-                    <h5>
+                        <h5>
 
-                        <?=$producto['nombre']?>
+                            <?= $producto['nombre'] ?>
 
-                    </h5>
+                        </h5>
 
-                    <p class="text-danger fw-bold">
+                        <p class="text-danger fw-bold">
 
-                        $<?=number_format($producto['precio'],0,",",".")?>
+                            $<?= number_format($producto['precio'], 0, ",", ".") ?>
 
-                    </p>
+                        </p>
 
-                    <button
+                        <button class="btn btn-danger w-100 ver-producto" data-id="<?= $producto['id'] ?>"
+                            data-bs-toggle="modal" data-bs-target="#modalProducto">
 
-                    class="btn btn-danger w-100 ver-producto"
+                            Ver producto
 
-                    data-id="<?=$producto['id']?>"
+                        </button>
 
-                    data-bs-toggle="modal"
-
-                    data-bs-target="#modalProducto">
-
-                    Ver producto
-
-                    </button>
+                    </div>
 
                 </div>
 
             </div>
-
-        </div>
 
         <?php } ?>
 

@@ -26,15 +26,7 @@
 
                     <div class="input-group">
 
-                        <input
-
-                            type="email"
-
-                            class="form-control"
-
-                            placeholder="Correo electrónico"
-
-                            required>
+                        <input type="email" class="form-control" placeholder="Correo electrónico" required>
 
                         <button class="btn btn-danger">
 

@@ -1,20 +1,20 @@
-document.addEventListener("DOMContentLoaded",()=>{
+document.addEventListener("DOMContentLoaded", () => {
 
     cargarCarrito();
 
 });
 
-async function cargarCarrito(){
+async function cargarCarrito() {
 
     const datos = new FormData();
 
-    datos.append("accion","listar");
+    datos.append("accion", "listar");
 
-    const respuesta = await fetch("ajax/carrito.php",{
+    const respuesta = await fetch("ajax/carrito.php", {
 
-        method:"POST",
+        method: "POST",
 
-        body:datos
+        body: datos
 
     });
 
@@ -23,11 +23,11 @@ async function cargarCarrito(){
     document.getElementById("cantidadCarrito").innerHTML =
         json.cantidad;
 
-    let html="";
+    let html = "";
 
-    if(json.productos.length==0){
+    if (json.productos.length == 0) {
 
-        html=`
+        html = `
 
             <div class="alert alert-warning">
 
@@ -43,13 +43,13 @@ async function cargarCarrito(){
 
         `;
 
-        document.getElementById("contenidoCarrito").innerHTML=html;
+        document.getElementById("contenidoCarrito").innerHTML = html;
 
         return;
 
     }
 
-    html=`
+    html = `
 
     <div class="table-responsive">
 
@@ -79,9 +79,9 @@ async function cargarCarrito(){
 
     `;
 
-    json.productos.forEach(producto=>{
+    json.productos.forEach(producto => {
 
-        html+=`
+        html += `
 
         <tr>
 
@@ -143,7 +143,7 @@ async function cargarCarrito(){
 
     });
 
-    html+=`
+    html += `
 
     </tbody>
 
@@ -173,47 +173,47 @@ async function cargarCarrito(){
 
     `;
 
-    document.getElementById("contenidoCarrito").innerHTML=html;
+    document.getElementById("contenidoCarrito").innerHTML = html;
 
     eventos();
 
 }
 
-function eventos(){
+function eventos() {
 
-    document.querySelectorAll(".mas").forEach(boton=>{
+    document.querySelectorAll(".mas").forEach(boton => {
 
-        boton.onclick=()=>actualizar("sumar",boton.dataset.id);
-
-    });
-
-    document.querySelectorAll(".menos").forEach(boton=>{
-
-        boton.onclick=()=>actualizar("restar",boton.dataset.id);
+        boton.onclick = () => actualizar("sumar", boton.dataset.id);
 
     });
 
-    document.querySelectorAll(".borrar").forEach(boton=>{
+    document.querySelectorAll(".menos").forEach(boton => {
 
-        boton.onclick=()=>actualizar("eliminar",boton.dataset.id);
+        boton.onclick = () => actualizar("restar", boton.dataset.id);
+
+    });
+
+    document.querySelectorAll(".borrar").forEach(boton => {
+
+        boton.onclick = () => actualizar("eliminar", boton.dataset.id);
 
     });
 
 }
 
-async function actualizar(accion,id){
+async function actualizar(accion, id) {
 
-    const datos=new FormData();
+    const datos = new FormData();
 
-    datos.append("accion",accion);
+    datos.append("accion", accion);
 
-    datos.append("id",id);
+    datos.append("id", id);
 
-    await fetch("ajax/carrito.php",{
+    await fetch("ajax/carrito.php", {
 
-        method:"POST",
+        method: "POST",
 
-        body:datos
+        body: datos
 
     });
 
@@ -221,17 +221,17 @@ async function actualizar(accion,id){
 
 }
 
-document.addEventListener("click",(e)=>{
+document.addEventListener("click", (e) => {
 
-    if(e.target.id=="btnFinalizarCompra"){
+    if (e.target.id == "btnFinalizarCompra") {
 
-        finalizarCompra();
+        window.location = "checkout.php";
 
     }
 
 });
 
-async function finalizarCompra(){
+async function finalizarCompra() {
 
     const boton = document.getElementById("btnFinalizarCompra");
 
@@ -245,7 +245,7 @@ async function finalizarCompra(){
 
         {
 
-            method:"POST"
+            method: "POST"
 
         }
 
@@ -262,17 +262,17 @@ async function finalizarCompra(){
 
     ).show();
 
-    if(json.ok){
+    if (json.ok) {
 
         document.getElementById("cantidadCarrito").innerHTML = 0;
 
-        setTimeout(()=>{
+        setTimeout(() => {
 
-            window.location="compra_exitosa.php";
+            window.location = "compra_exitosa.php";
 
-        },1500);
+        }, 1500);
 
-    }else{
+    } else {
 
         boton.disabled = false;
 

@@ -33,8 +33,8 @@ $total = $productoController->totalProductos(
 
 echo json_encode([
 
-    "productos"=>$productos,
+    "productos" => $productos,
 
-    "total"=>$total
+    "total" => $total
 
 ]);

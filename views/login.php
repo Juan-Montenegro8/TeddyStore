@@ -4,107 +4,89 @@
 
 <head>
 
-<meta charset="UTF-8">
+    <meta charset="UTF-8">
 
-<meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>Iniciar Sesión</title>
+    <title>Iniciar Sesión</title>
 
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
 
-<link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/style.css">
 
 </head>
 
 <body>
 
-<?php include "layout/navbar.php"; ?>
+    <?php include "layout/navbar.php"; ?>
 
-<div class="container py-5">
+    <div class="container py-5">
 
-<div class="row justify-content-center">
+        <div class="row justify-content-center">
 
-<div class="col-lg-5">
+            <div class="col-lg-5">
 
-<div class="card shadow border-0">
+                <div class="card shadow border-0">
 
-<div class="card-body p-5">
+                    <div class="card-body p-5">
 
-<h2 class="text-center mb-4">
+                        <h2 class="text-center mb-4">
 
-Iniciar Sesión
+                            Iniciar Sesión
 
-</h2>
+                        </h2>
 
-<form id="formLogin">
+                        <form id="formLogin">
 
-<div class="mb-3">
+                            <div class="mb-3">
 
-<label>Correo</label>
+                                <label>Correo</label>
 
-<input
+                                <input type="email" name="email" class="form-control" required>
 
-type="email"
+                            </div>
 
-name="email"
+                            <div class="mb-4">
 
-class="form-control"
+                                <label>Contraseña</label>
 
-required>
+                                <input type="password" name="password" class="form-control" required>
 
-</div>
+                            </div>
 
-<div class="mb-4">
+                            <button class="btn btn-danger w-100">
 
-<label>Contraseña</label>
+                                Ingresar
 
-<input
+                            </button>
 
-type="password"
+                        </form>
 
-name="password"
+                        <div class="text-center mt-3">
 
-class="form-control"
+                            <a href="registro.php">
 
-required>
+                                Crear cuenta
 
-</div>
+                            </a>
 
-<button
+                        </div>
 
-class="btn btn-danger w-100">
+                    </div>
 
-Ingresar
+                </div>
 
-</button>
+            </div>
 
-</form>
+        </div>
 
-<div class="text-center mt-3">
+    </div>
 
-<a href="registro.php">
+    <?php include "layout/footer.php"; ?>
 
-Crear cuenta
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
 
-</a>
-
-</div>
-
-</div>
-
-</div>
-
-</div>
-
-</div>
-
-</div>
-
-<?php include "layout/footer.php"; ?>
-
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
-
-<script src="assets/js/login.js"></script>
+    <script src="assets/js/login.js"></script>
 
 </body>
 

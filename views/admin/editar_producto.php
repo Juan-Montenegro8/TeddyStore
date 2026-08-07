@@ -13,178 +13,134 @@
 
 <body>
 
-<div class="container py-5">
+    <div class="container py-5">
 
-    <div class="card shadow">
+        <div class="card shadow">
 
-        <div class="card-header bg-warning">
+            <div class="card-header bg-warning">
 
-            <h3 class="text-dark">
+                <h3 class="text-dark">
 
-                Editar Producto
+                    Editar Producto
 
-            </h3>
+                </h3>
 
-        </div>
+            </div>
 
-        <div class="card-body">
+            <div class="card-body">
 
-            <form action="actualizar_producto.php" method="POST" enctype="multipart/form-data">
+                <form action="actualizar_producto.php" method="POST" enctype="multipart/form-data">
 
-                <input
-                    type="hidden"
-                    name="id"
-                    value="<?=$producto['id']?>">
+                    <input type="hidden" name="id" value="<?= $producto['id'] ?>">
 
-                <input
-                    type="hidden"
-                    name="imagen_actual"
-                    value="<?=$producto['imagen']?>">
+                    <input type="hidden" name="imagen_actual" value="<?= $producto['imagen'] ?>">
 
-                <div class="mb-3">
+                    <div class="mb-3">
 
-                    <label>Nombre</label>
+                        <label>Nombre</label>
 
-                    <input
-                        type="text"
-                        name="nombre"
-                        class="form-control"
-                        value="<?=$producto['nombre']?>"
-                        required>
-
-                </div>
-
-                <div class="mb-3">
-
-                    <label>Descripción</label>
-
-                    <textarea
-                        name="descripcion"
-                        class="form-control"
-                        rows="4"><?=$producto['descripcion']?></textarea>
-
-                </div>
-
-                <div class="row">
-
-                    <div class="col-md-6">
-
-                        <label>Precio</label>
-
-                        <input
-                            type="number"
-                            name="precio"
-                            class="form-control"
-                            value="<?=$producto['precio']?>"
-                            required>
+                        <input type="text" name="nombre" class="form-control" value="<?= $producto['nombre'] ?>" required>
 
                     </div>
 
-                    <div class="col-md-6">
+                    <div class="mb-3">
 
-                        <label>Stock</label>
+                        <label>Descripción</label>
 
-                        <input
-                            type="number"
-                            name="stock"
-                            class="form-control"
-                            value="<?=$producto['stock']?>"
-                            required>
+                        <textarea name="descripcion" class="form-control"
+                            rows="4"><?= $producto['descripcion'] ?></textarea>
 
                     </div>
 
-                </div>
+                    <div class="row">
 
-                <br>
+                        <div class="col-md-6">
 
-                <div class="mb-3">
+                            <label>Precio</label>
 
-                    <label>Categoría</label>
+                            <input type="number" name="precio" class="form-control" value="<?= $producto['precio'] ?>"
+                                required>
 
-                    <select
-                        name="categoria"
-                        class="form-select">
+                        </div>
 
-                        <?php foreach($categorias as $categoria){ ?>
+                        <div class="col-md-6">
 
-                            <option
-                                value="<?=$categoria['id']?>"
+                            <label>Stock</label>
 
-                                <?php
+                            <input type="number" name="stock" class="form-control" value="<?= $producto['stock'] ?>"
+                                required>
 
-                                if($categoria["id"]==$producto["categoria_id"]){
+                        </div>
+
+                    </div>
+
+                    <br>
+
+                    <div class="mb-3">
+
+                        <label>Categoría</label>
+
+                        <select name="categoria" class="form-select">
+
+                            <?php foreach ($categorias as $categoria) { ?>
+
+                                <option value="<?= $categoria['id'] ?>" <?php
+
+                                if ($categoria["id"] == $producto["categoria_id"]) {
 
                                     echo "selected";
 
                                 }
 
-                                ?>
+                                ?>>
 
-                            >
+                                    <?= $categoria["nombre"] ?>
 
-                                <?=$categoria["nombre"]?>
+                                </option>
 
-                            </option>
+                            <?php } ?>
 
-                        <?php } ?>
+                        </select>
 
-                    </select>
+                    </div>
 
-                </div>
+                    <div class="mb-3">
 
-                <div class="mb-3">
+                        <label>Imagen Actual</label>
 
-                    <label>Imagen Actual</label>
+                        <br>
 
-                    <br>
+                        <img src="../uploads/productos/<?= $producto['imagen'] ?>" width="180" class="img-thumbnail">
 
-                    <img
+                    </div>
 
-                        src="../uploads/productos/<?=$producto['imagen']?>"
+                    <div class="mb-3">
 
-                        width="180"
+                        <label>Nueva Imagen (Opcional)</label>
 
-                        class="img-thumbnail">
+                        <input type="file" name="imagen" class="form-control">
 
-                </div>
+                    </div>
 
-                <div class="mb-3">
+                    <button class="btn btn-success">
 
-                    <label>Nueva Imagen (Opcional)</label>
+                        Actualizar Producto
 
-                    <input
+                    </button>
 
-                        type="file"
+                    <a href="productos.php" class="btn btn-secondary">
 
-                        name="imagen"
+                        Cancelar
 
-                        class="form-control">
+                    </a>
 
-                </div>
+                </form>
 
-                <button class="btn btn-success">
-
-                    Actualizar Producto
-
-                </button>
-
-                <a
-
-                    href="productos.php"
-
-                    class="btn btn-secondary">
-
-                    Cancelar
-
-                </a>
-
-            </form>
+            </div>
 
         </div>
 
     </div>
-
-</div>
 
 </body>
 

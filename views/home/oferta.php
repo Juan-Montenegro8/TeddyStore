@@ -38,9 +38,7 @@
 
             <div class="col-lg-6 text-center">
 
-                <img
-                    src="assets/img/banner/oferta.png"
-                    class="img-fluid oferta-img">
+                <img src="assets/img/banner/oferta.png" class="img-fluid oferta-img">
 
             </div>
 

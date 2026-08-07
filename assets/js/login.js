@@ -1,18 +1,18 @@
 document
-.getElementById("formLogin")
-.addEventListener("submit",login);
+    .getElementById("formLogin")
+    .addEventListener("submit", login);
 
-async function login(e){
+async function login(e) {
 
     e.preventDefault();
 
     const datos = new FormData(e.target);
 
-    const respuesta = await fetch("ajax/login.php",{
+    const respuesta = await fetch("ajax/login.php", {
 
-        method:"POST",
+        method: "POST",
 
-        body:datos
+        body: datos
 
     });
 
@@ -27,13 +27,13 @@ async function login(e){
 
     ).show();
 
-    if(json.ok){
+    if (json.ok) {
 
-        setTimeout(()=>{
+        setTimeout(() => {
 
-            location.href="index.php";
+            location.href = "index.php";
 
-        },1200);
+        }, 1200);
 
     }
 

@@ -4,130 +4,122 @@
 
 <head>
 
-<meta charset="UTF-8">
+    <meta charset="UTF-8">
 
-<title>Productos</title>
+    <title>Productos</title>
 
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
 
 </head>
 
 <body>
 
-<div class="container py-5">
+    <div class="container py-5">
 
-<div class="d-flex justify-content-between mb-4">
+        <div class="d-flex justify-content-between mb-4">
 
-<h2>
+            <h2>
 
-Productos
+                Productos
 
-</h2>
+            </h2>
 
-<a href="../admin_productos.php"
+            <a href="../admin_productos.php" class="btn btn-success">
 
-class="btn btn-success">
+                Nuevo Producto
 
-Nuevo Producto
+            </a>
 
-</a>
+        </div>
 
-</div>
+        <table class="table table-hover table-bordered align-middle">
 
-<table class="table table-hover table-bordered align-middle">
+            <thead class="table-dark">
 
-<thead class="table-dark">
+                <tr>
 
-<tr>
+                    <th>Imagen</th>
 
-<th>Imagen</th>
+                    <th>Nombre</th>
 
-<th>Nombre</th>
+                    <th>Categoría</th>
 
-<th>Categoría</th>
+                    <th>Precio</th>
 
-<th>Precio</th>
+                    <th>Stock</th>
 
-<th>Stock</th>
+                    <th width="170">
 
-<th width="170">
+                        Acciones
 
-Acciones
+                    </th>
 
-</th>
+                </tr>
 
-</tr>
+            </thead>
 
-</thead>
+            <tbody>
 
-<tbody>
+                <?php foreach ($productos as $producto) { ?>
 
-<?php foreach($productos as $producto){ ?>
+                    <tr>
 
-<tr>
+                        <td width="120">
 
-<td width="120">
+                            <img src="../uploads/productos/<?= $producto['imagen'] ?>" width="80">
 
-<img
-src="../uploads/productos/<?=$producto['imagen']?>"
-width="80">
+                        </td>
 
-</td>
+                        <td>
 
-<td>
+                            <?= $producto['nombre'] ?>
 
-<?=$producto['nombre']?>
+                        </td>
 
-</td>
+                        <td>
 
-<td>
+                            <?= $producto['categoria'] ?>
 
-<?=$producto['categoria']?>
+                        </td>
 
-</td>
+                        <td>
 
-<td>
+                            $<?= number_format($producto['precio'], 0, ",", ".") ?>
 
-$<?=number_format($producto['precio'],0,",",".")?>
+                        </td>
 
-</td>
+                        <td>
 
-<td>
+                            <?= $producto['stock'] ?>
 
-<?=$producto['stock']?>
+                        </td>
 
-</td>
+                        <td>
 
-<td>
+                            <a href="../admin/editar_producto.php?id=<?= $producto['id'] ?>" class="btn btn-warning">
 
-<a
-href="../admin/editar_producto.php?id=<?=$producto['id']?>"
-class="btn btn-warning">
+                                Editar
 
-Editar
+                            </a>
 
-</a>
+                            <a href="../admin/eliminar_producto.php?id=<?= $producto['id'] ?>" class="btn btn-danger"
+                                onclick="return confirm('¿Eliminar este producto?')">
 
-<a
-href="../admin/eliminar_producto.php?id=<?=$producto['id']?>"
-class="btn btn-danger"
-onclick="return confirm('¿Eliminar este producto?')">
+                                Eliminar
 
-Eliminar
+                            </a>
 
-</a>
+                        </td>
 
-</td>
+                    </tr>
 
-</tr>
+                <?php } ?>
 
-<?php } ?>
+            </tbody>
 
-</tbody>
+        </table>
 
-</table>
-
-</div>
+    </div>
 
 </body>
 

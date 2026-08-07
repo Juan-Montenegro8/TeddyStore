@@ -7,7 +7,7 @@ header("Content-Type: application/json");
 require_once "../config/conexion.php";
 require_once "../controllers/PedidoController.php";
 
-if(!isset($_SESSION["usuario"])){
+if (!isset($_SESSION["usuario"])) {
 
     echo json_encode([]);
 
@@ -23,15 +23,15 @@ $pedidos = $pedidoController->listarPorUsuario(
 
 );
 
-foreach($pedidos as &$pedido){
+foreach ($pedidos as &$pedido) {
 
     $pedido["productos"] =
 
-    $pedidoController->detallePedido(
+        $pedidoController->detallePedido(
 
-        $pedido["id"]
+            $pedido["id"]
 
-    );
+        );
 
 }
 

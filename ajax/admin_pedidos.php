@@ -5,7 +5,7 @@ require_once "../controllers/PedidoController.php";
 
 header("Content-Type: application/json");
 
-$pedidoController=new PedidoController($conexion);
+$pedidoController = new PedidoController($conexion);
 
 echo json_encode(
 

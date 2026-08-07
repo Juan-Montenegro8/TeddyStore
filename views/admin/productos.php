@@ -4,126 +4,109 @@
 
 <head>
 
-<meta charset="UTF-8">
+    <meta charset="UTF-8">
 
-<title>Productos</title>
+    <title>Productos</title>
 
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
 
 </head>
 
 <body>
 
-<div class="container py-5">
+    <div class="container py-5">
 
-<?php
+        <?php
 
-if(isset($_GET["ok"])){
+        if (isset($_GET["ok"])) {
 
-?>
+            ?>
 
-<div class="alert alert-success">
+            <div class="alert alert-success">
 
-Producto registrado correctamente.
+                Producto registrado correctamente.
 
-</div>
+            </div>
 
-<?php
+            <?php
 
-}
+        }
 
-?>
+        ?>
 
-<h2>Nuevo Producto</h2>
+        <h2>Nuevo Producto</h2>
 
-<form action="guardar_producto.php" method="POST" enctype="multipart/form-data">
+        <form action="guardar_producto.php" method="POST" enctype="multipart/form-data">
 
-<div class="mb-3">
+            <div class="mb-3">
 
-<label>Nombre</label>
+                <label>Nombre</label>
 
-<input
-type="text"
-name="nombre"
-class="form-control"
-required>
+                <input type="text" name="nombre" class="form-control" required>
 
-</div>
+            </div>
 
-<div class="mb-3">
+            <div class="mb-3">
 
-<label>Descripción</label>
+                <label>Descripción</label>
 
-<textarea
-name="descripcion"
-class="form-control"></textarea>
+                <textarea name="descripcion" class="form-control"></textarea>
 
-</div>
+            </div>
 
-<div class="mb-3">
+            <div class="mb-3">
 
-<label>Precio</label>
+                <label>Precio</label>
 
-<input
-type="number"
-name="precio"
-class="form-control">
+                <input type="number" name="precio" class="form-control">
 
-</div>
+            </div>
 
-<div class="mb-3">
+            <div class="mb-3">
 
-<label>Stock</label>
+                <label>Stock</label>
 
-<input
-type="number"
-name="stock"
-class="form-control">
+                <input type="number" name="stock" class="form-control">
 
-</div>
+            </div>
 
-<div class="mb-3">
+            <div class="mb-3">
 
-<label>Categoría</label>
+                <label>Categoría</label>
 
-<select
-name="categoria"
-class="form-select">
+                <select name="categoria" class="form-select">
 
-<?php foreach($categorias as $categoria){ ?>
+                    <?php foreach ($categorias as $categoria) { ?>
 
-<option value="<?=$categoria['id']?>">
+                        <option value="<?= $categoria['id'] ?>">
 
-<?=$categoria['nombre']?>
+                            <?= $categoria['nombre'] ?>
 
-</option>
+                        </option>
 
-<?php } ?>
+                    <?php } ?>
 
-</select>
+                </select>
 
-</div>
+            </div>
 
-<div class="mb-3">
+            <div class="mb-3">
 
-<label>Imagen</label>
+                <label>Imagen</label>
 
-<input
-type="file"
-name="imagen"
-class="form-control">
+                <input type="file" name="imagen" class="form-control">
 
-</div>
+            </div>
 
-<button class="btn btn-success">
+            <button class="btn btn-success">
 
-Guardar
+                Guardar
 
-</button>
+            </button>
 
-</form>
+        </form>
 
-</div>
+    </div>
 
 </body>
 

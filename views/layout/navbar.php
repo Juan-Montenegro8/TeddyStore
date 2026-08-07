@@ -1,6 +1,6 @@
 <?php
 
-if(session_status() == PHP_SESSION_NONE){
+if (session_status() == PHP_SESSION_NONE) {
 
     session_start();
 
@@ -8,7 +8,7 @@ if(session_status() == PHP_SESSION_NONE){
 
 $cantidadCarrito = 0;
 
-if(isset($_SESSION["carrito"])){
+if (isset($_SESSION["carrito"])) {
 
     $cantidadCarrito = array_sum($_SESSION["carrito"]);
 
@@ -23,10 +23,7 @@ if(isset($_SESSION["carrito"])){
             🧸 TeddyStore
         </a>
 
-        <button class="navbar-toggler"
-            type="button"
-            data-bs-toggle="collapse"
-            data-bs-target="#menu">
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
 
             <span class="navbar-toggler-icon"></span>
 
@@ -34,7 +31,7 @@ if(isset($_SESSION["carrito"])){
 
         <div class="collapse navbar-collapse" id="menu">
 
-            <ul class="navbar-nav ms-4">
+            <ul class="navbar-nav mx-auto gap-2">
 
                 <li class="nav-item">
                     <a class="nav-link" href="index.php">Inicio</a>
@@ -54,189 +51,90 @@ if(isset($_SESSION["carrito"])){
 
             </ul>
 
-            <form class="d-flex ms-auto me-3" action="index.php" method="GET">
-
-                <input
-                    class="form-control me-2"
-                    type="search"
-                    name="buscar"
-                    placeholder="Buscar peluche..."
-                    value="<?= isset($_GET['buscar']) ? htmlspecialchars($_GET['buscar']) : '' ?>">
-
-                <button class="btn btn-outline-danger">
-
-                    Buscar
-
-                </button>
-
-            </form>
-
-            <?php if(isset($_SESSION["usuario"])){ ?>
-
-            <div class="dropdown ms-3">
-
-                <button
-
-                    class="btn btn-outline-dark dropdown-toggle"
-
-                    data-bs-toggle="dropdown">
-
-                    👋 <?=htmlspecialchars($_SESSION["usuario"]["nombre"])?>
-
-                </button>
-
-                <ul class="dropdown-menu dropdown-menu-end">
-
-                    <li>
-
-                        <a class="dropdown-item" href="perfil.php">
-
-                            👤 Mi Perfil
-
-                        </a>
-
-                    </li>
-
-                    <li>
-
-                        <a class="dropdown-item" href="mis_pedidos.php">
-
-                            📦 Mis pedidos
-
-                        </a>
-
-                    </li>
-
-                    <?php if($_SESSION["usuario"]["rol"]=="admin"){ ?>
-
-                    <li>
-
-                        <a class="dropdown-item" href="admin/productos.php">
-
-                            ⚙ Panel administrador
-
-                        </a>
-
-                    </li>
-
-                    <?php } ?>
-
-                    <li><hr class="dropdown-divider"></li>
-
-                    <li>
-
-                        <a class="dropdown-item text-danger" href="logout.php">
-
-                            Cerrar sesión
-
-                        </a>
-
-                    </li>
-
-                </ul>
-
-            </div>
-
-            <?php }else{ ?>
-
-            <a
-
-                href="login.php"
-
-                class="btn btn-outline-dark ms-3">
-
-                👤 Ingresar
-
-            </a>
-
-            <?php } ?>
-
-            <a
-
-                href="carrito.php"
-
-                class="btn btn-danger position-relative ms-3">
+            <a href="carrito.php" class="btn btn-danger position-relative ms-3">
 
                 🛒
 
-                <span
-
-                    id="cantidadCarrito"
-
+                <span id="cantidadCarrito"
                     class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-warning text-dark">
 
-                    <?=$cantidadCarrito?>
+                    <?= $cantidadCarrito ?>
 
                 </span>
 
             </a>
-            <?php if(isset($_SESSION["usuario"])){ ?>
 
-            <div class="dropdown ms-3">
+            <?php if (isset($_SESSION["usuario"])) { ?>
 
-                <button
+                <div class="dropdown ms-3">
 
-                    class="btn btn-outline-dark dropdown-toggle"
+                    <button class="btn btn-outline-dark dropdown-toggle" data-bs-toggle="dropdown">
 
-                    data-bs-toggle="dropdown">
+                        👋 <?= explode(" ", $_SESSION["usuario"]["nombre"])[0] ?>
 
-                    👤 <?=htmlspecialchars($_SESSION["usuario"]["nombre"])?>
+                    </button>
 
-                </button>
+                    <ul class="dropdown-menu dropdown-menu-end">
 
-            <ul class="dropdown-menu dropdown-menu-end">
+                        <li>
 
-            <li>
+                            <a class="dropdown-item" href="perfil.php">
 
-            <a class="dropdown-item" href="perfil.php">
+                                👤 Mi Perfil
 
-            Mi Perfil
+                            </a>
 
-            </a>
+                        </li>
 
-            </li>
+                        <li>
 
-            <li>
+                            <a class="dropdown-item" href="mis_pedidos.php">
 
-            <a class="dropdown-item" href="mis_pedidos.php">
+                                📦 Mis pedidos
 
-            Mis pedidos
+                            </a>
 
-            </a>
+                        </li>
 
-            </li>
+                        <?php if ($_SESSION["usuario"]["rol"] == "admin") { ?>
 
-            <li>
+                            <li>
 
-            <hr class="dropdown-divider">
+                                <a class="dropdown-item" href="admin/productos.php">
 
-            </li>
+                                    ⚙ Panel administrador
 
-            <li>
+                                </a>
 
-            <a class="dropdown-item text-danger" href="logout.php">
+                            </li>
 
-            Cerrar sesión
+                        <?php } ?>
 
-            </a>
+                        <li>
+                            <hr class="dropdown-divider">
+                        </li>
 
-            </li>
+                        <li>
 
-            </ul>
+                            <a class="dropdown-item text-danger" href="logout.php">
 
-            </div>
+                                Cerrar sesión
 
-            <?php }else{ ?>
+                            </a>
 
-            <a
+                        </li>
 
-            href="login.php"
+                    </ul>
 
-            class="btn btn-outline-danger ms-3">
+                </div>
 
-            Ingresar
+            <?php } else { ?>
 
-            </a>
+                <a href="login.php" class="btn btn-outline-dark ms-3">
+
+                    👤 Ingresar
+
+                </a>
 
             <?php } ?>
         </div>

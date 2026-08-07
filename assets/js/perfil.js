@@ -1,24 +1,24 @@
 document
-.getElementById("formPerfil")
-.addEventListener("submit",guardarPerfil);
+    .getElementById("formPerfil")
+    .addEventListener("submit", guardarPerfil);
 
-async function guardarPerfil(e){
+async function guardarPerfil(e) {
 
     e.preventDefault();
 
-    const datos=new FormData(e.target);
+    const datos = new FormData(e.target);
 
-    const respuesta=await fetch("ajax/perfil.php",{
+    const respuesta = await fetch("ajax/perfil.php", {
 
-        method:"POST",
+        method: "POST",
 
-        body:datos
+        body: datos
 
     });
 
-    const json=await respuesta.json();
+    const json = await respuesta.json();
 
-    if(json.ok){
+    if (json.ok) {
 
         alert(json.mensaje);
 

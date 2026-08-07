@@ -1,25 +1,25 @@
 document
-.getElementById("formRegistro")
-.addEventListener("submit",registrar);
+    .getElementById("formRegistro")
+    .addEventListener("submit", registrar);
 
-async function registrar(e){
+async function registrar(e) {
 
     e.preventDefault();
 
     const datos = new FormData(e.target);
 
-    const respuesta = await fetch("ajax/registro.php",{
+    const respuesta = await fetch("ajax/registro.php", {
 
-        method:"POST",
+        method: "POST",
 
-        body:datos
+        body: datos
 
     });
 
     const json = await respuesta.json();
 
     document.getElementById("toastMensaje").innerHTML =
-    json.mensaje;
+        json.mensaje;
 
     new bootstrap.Toast(
 
@@ -27,13 +27,13 @@ async function registrar(e){
 
     ).show();
 
-    if(json.ok){
+    if (json.ok) {
 
-        setTimeout(()=>{
+        setTimeout(() => {
 
-            location.href="login.php";
+            location.href = "login.php";
 
-        },1500);
+        }, 1500);
 
     }
 

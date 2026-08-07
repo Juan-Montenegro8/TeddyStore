@@ -9,25 +9,25 @@ header("Content-Type: application/json");
 
 $usuarioController = new UsuarioController($conexion);
 
-$datos=[
+$datos = [
 
-    "nombre"=>trim($_POST["nombre"]),
+    "nombre" => trim($_POST["nombre"]),
 
-    "email"=>trim($_POST["email"]),
+    "email" => trim($_POST["email"]),
 
-    "password"=>$_POST["password"]
+    "password" => $_POST["password"]
 
 ];
 
 $usuario = $usuarioController->login($datos["email"]);
 
-if($usuario){
+if ($usuario) {
 
     echo json_encode([
 
-        "ok"=>false,
+        "ok" => false,
 
-        "mensaje"=>"El correo ya existe."
+        "mensaje" => "El correo ya existe."
 
     ]);
 
@@ -39,8 +39,8 @@ $usuarioController->registrar($datos);
 
 echo json_encode([
 
-    "ok"=>true,
+    "ok" => true,
 
-    "mensaje"=>"Usuario registrado correctamente."
+    "mensaje" => "Usuario registrado correctamente."
 
 ]);

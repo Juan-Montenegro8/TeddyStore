@@ -1,0 +1,91 @@
+CREATE TABLE usuarios(
+ id INT AUTO_INCREMENT PRIMARY KEY,
+ nombre VARCHAR(100) NOT NULL,
+ email VARCHAR(150) NOT NULL UNIQUE,
+ password VARCHAR(255) NOT NULL,
+ rol ENUM('admin','cliente') DEFAULT 'cliente',
+ created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
+
+CREATE TABLE categorias(
+ id INT AUTO_INCREMENT PRIMARY KEY,
+ nombre VARCHAR(100) NOT NULL,
+ estado TINYINT(1) DEFAULT 1
+) ENGINE=InnoDB;
+
+CREATE TABLE productos(
+ id INT AUTO_INCREMENT PRIMARY KEY,
+ categoria_id INT NOT NULL,
+ nombre VARCHAR(150) NOT NULL,
+ descripcion TEXT,
+ precio DECIMAL(10,2) NOT NULL,
+ stock INT NOT NULL DEFAULT 0,
+ imagen VARCHAR(255),
+ created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+ CONSTRAINT fk_prod_cat FOREIGN KEY(categoria_id)
+ REFERENCES categorias(id)
+ ON UPDATE CASCADE
+ ON DELETE RESTRICT
+) ENGINE=InnoDB;
+
+CREATE TABLE pedidos(
+ id INT AUTO_INCREMENT PRIMARY KEY,
+ usuario_id INT NOT NULL,
+ total DECIMAL(10,2) NOT NULL,
+ estado ENUM('Pendiente','Pagado','Enviado','Entregado','Cancelado')
+ DEFAULT 'Pendiente',
+ fecha TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+ CONSTRAINT fk_ped_user FOREIGN KEY(usuario_id)
+ REFERENCES usuarios(id)
+ ON UPDATE CASCADE
+ ON DELETE RESTRICT
+) ENGINE=InnoDB;
+
+CREATE TABLE detalle_pedido(
+ id INT AUTO_INCREMENT PRIMARY KEY,
+ pedido_id INT NOT NULL,
+ producto_id INT NOT NULL,
+ cantidad INT NOT NULL,
+ precio DECIMAL(10,2) NOT NULL,
+ subtotal DECIMAL(10,2) NOT NULL,
+ CONSTRAINT fk_det_ped FOREIGN KEY(pedido_id)
+ REFERENCES pedidos(id)
+ ON DELETE CASCADE
+ ON UPDATE CASCADE,
+ CONSTRAINT fk_det_prod FOREIGN KEY(producto_id)
+ REFERENCES productos(id)
+ ON DELETE RESTRICT
+ ON UPDATE CASCADE
+) ENGINE=InnoDB;
+
+ALTER TABLE usuarios
+ADD telefono VARCHAR(20) NULL,
+ADD ciudad VARCHAR(100) NULL,
+ADD direccion VARCHAR(255) NULL;
+
+CREATE TABLE departamentos (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    codigo VARCHAR(2) NOT NULL UNIQUE,
+    nombre VARCHAR(100) NOT NULL
+);
+
+CREATE TABLE municipios (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    departamento_id INT NOT NULL,
+    codigo VARCHAR(5) NOT NULL UNIQUE,
+    nombre VARCHAR(150) NOT NULL,
+
+    FOREIGN KEY (departamento_id)
+        REFERENCES departamentos(id)
+        ON DELETE CASCADE
+);
+
+CREATE TABLE tarifas_envio (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    municipio_id INT NOT NULL UNIQUE,
+    precio DECIMAL(10,2) NOT NULL,
+
+    FOREIGN KEY (municipio_id)
+        REFERENCES municipios(id)
+        ON DELETE CASCADE
+);

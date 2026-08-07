@@ -12,11 +12,7 @@
 
                 </h4>
 
-                <button
-
-                    class="btn-close"
-
-                    data-bs-dismiss="modal">
+                <button class="btn-close" data-bs-dismiss="modal">
 
                 </button>
 
@@ -28,11 +24,7 @@
 
                     <div class="col-md-6 text-center">
 
-                        <img
-
-                            id="modalImagen"
-
-                            class="img-fluid rounded">
+                        <img id="modalImagen" class="img-fluid rounded">
 
                     </div>
 
@@ -40,11 +32,7 @@
 
                         <h2 id="modalNombre"></h2>
 
-                        <h3
-
-                            id="modalPrecio"
-
-                            class="text-danger">
+                        <h3 id="modalPrecio" class="text-danger">
 
                         </h3>
 
@@ -76,35 +64,16 @@
 
                             <div class="d-flex align-items-center">
 
-                                <button
-
-                                    class="btn btn-outline-danger"
-
-                                    id="btnMenos">
+                                <button class="btn btn-outline-danger" id="btnMenos">
 
                                     -
 
                                 </button>
 
-                                <input
+                                <input type="number" id="cantidadProducto" class="form-control text-center mx-2"
+                                    value="1" min="1" style="width:90px;">
 
-                                    type="number"
-
-                                    id="cantidadProducto"
-
-                                    class="form-control text-center mx-2"
-
-                                    value="1"
-
-                                    min="1"
-
-                                    style="width:90px;">
-
-                                <button
-
-                                    class="btn btn-outline-success"
-
-                                    id="btnMas">
+                                <button class="btn btn-outline-success" id="btnMas">
 
                                     +
 
@@ -114,11 +83,7 @@
 
                         </div>
 
-                        <button
-
-                            class="btn btn-danger btn-lg w-100"
-
-                            id="btnAgregarCarrito">
+                        <button class="btn btn-danger btn-lg w-100" id="btnAgregarCarrito">
 
                             🛒 Agregar al carrito
 
@@ -132,11 +97,7 @@
 
                         </h5>
 
-                        <div
-
-                            class="row mt-3"
-
-                            id="productosRelacionados">
+                        <div class="row mt-3" id="productosRelacionados">
 
                         </div>
 

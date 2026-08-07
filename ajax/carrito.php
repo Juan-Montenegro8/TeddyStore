@@ -9,7 +9,7 @@ $productoController = new ProductoController($conexion);
 
 header("Content-Type: application/json");
 
-if(!isset($_SESSION["carrito"])){
+if (!isset($_SESSION["carrito"])) {
 
     $_SESSION["carrito"] = [];
 
@@ -17,7 +17,7 @@ if(!isset($_SESSION["carrito"])){
 
 $accion = $_POST["accion"] ?? "";
 
-switch($accion){
+switch ($accion) {
 
     case "agregar":
 
@@ -25,11 +25,11 @@ switch($accion){
 
         $cantidad = $_POST["cantidad"] ?? 1;
 
-        if(isset($_SESSION["carrito"][$id])){
+        if (isset($_SESSION["carrito"][$id])) {
 
             $_SESSION["carrito"][$id] += $cantidad;
 
-        }else{
+        } else {
 
             $_SESSION["carrito"][$id] = $cantidad;
 
@@ -37,42 +37,42 @@ switch($accion){
 
         echo json_encode([
 
-            "ok"=>true,
+            "ok" => true,
 
-            "cantidad"=>array_sum($_SESSION["carrito"]),
+            "cantidad" => array_sum($_SESSION["carrito"]),
 
-            "mensaje"=>"Producto agregado al carrito"
+            "mensaje" => "Producto agregado al carrito"
 
         ]);
 
-    break;  
+        break;
 
     case "sumar":
 
         $id = $_POST["id"];
 
-        if(isset($_SESSION["carrito"][$id])){
+        if (isset($_SESSION["carrito"][$id])) {
 
             $_SESSION["carrito"][$id]++;
 
         }
 
         echo json_encode([
-            "ok"=>true,
-            "cantidad"=>array_sum($_SESSION["carrito"])
+            "ok" => true,
+            "cantidad" => array_sum($_SESSION["carrito"])
         ]);
 
-    break;
+        break;
 
     case "restar":
 
         $id = $_POST["id"];
 
-        if(isset($_SESSION["carrito"][$id])){
+        if (isset($_SESSION["carrito"][$id])) {
 
             $_SESSION["carrito"][$id]--;
 
-            if($_SESSION["carrito"][$id]<=0){
+            if ($_SESSION["carrito"][$id] <= 0) {
 
                 unset($_SESSION["carrito"][$id]);
 
@@ -81,10 +81,10 @@ switch($accion){
         }
 
         echo json_encode([
-            "ok"=>true,
-            "cantidad"=>array_sum($_SESSION["carrito"])
+            "ok" => true,
+            "cantidad" => array_sum($_SESSION["carrito"])
         ]);
-    break;
+        break;
 
     case "eliminar":
 
@@ -93,11 +93,11 @@ switch($accion){
         unset($_SESSION["carrito"][$id]);
 
         echo json_encode([
-            "ok"=>true,
-            "cantidad"=>array_sum($_SESSION["carrito"])
+            "ok" => true,
+            "cantidad" => array_sum($_SESSION["carrito"])
         ]);
 
-    break;
+        break;
 
     case "listar":
 
@@ -105,11 +105,11 @@ switch($accion){
 
         $total = 0;
 
-        foreach($_SESSION["carrito"] as $id=>$cantidad){
+        foreach ($_SESSION["carrito"] as $id => $cantidad) {
 
             $producto = $productoController->obtenerPorId($id);
 
-            if($producto){
+            if ($producto) {
 
                 $producto["cantidad"] = $cantidad;
 
@@ -125,14 +125,14 @@ switch($accion){
 
         echo json_encode([
 
-            "productos"=>$productos,
+            "productos" => $productos,
 
-            "total"=>$total,
+            "total" => $total,
 
-            "cantidad"=>array_sum($_SESSION["carrito"])
+            "cantidad" => array_sum($_SESSION["carrito"])
 
         ]);
 
-    break;
+        break;
 
 }

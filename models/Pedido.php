@@ -1,25 +1,28 @@
 <?php
 
-class Pedido{
+class Pedido
+{
 
     private $conexion;
 
-    public function __construct($conexion){
+    public function __construct($conexion)
+    {
 
-        $this->conexion=$conexion;
+        $this->conexion = $conexion;
 
     }
 
-    public function crear($usuario,$total){
+    public function crear($usuario, $total)
+    {
 
-        $sql="INSERT INTO pedidos(
+        $sql = "INSERT INTO pedidos(
 
             usuario_id,
             total
 
         )VALUES(?,?)";
 
-        $consulta=$this->conexion->prepare($sql);
+        $consulta = $this->conexion->prepare($sql);
 
         $consulta->execute([
 
@@ -32,9 +35,10 @@ class Pedido{
 
     }
 
-    public function detalle($pedido,$producto,$cantidad,$precio){
+    public function detalle($pedido, $producto, $cantidad, $precio)
+    {
 
-        $sql="INSERT INTO detalle_pedido(
+        $sql = "INSERT INTO detalle_pedido(
 
             pedido_id,
             producto_id,
@@ -44,7 +48,7 @@ class Pedido{
 
         )VALUES(?,?,?,?,?)";
 
-        $consulta=$this->conexion->prepare($sql);
+        $consulta = $this->conexion->prepare($sql);
 
         return $consulta->execute([
 
@@ -52,15 +56,16 @@ class Pedido{
             $producto,
             $cantidad,
             $precio,
-            $precio*$cantidad
+            $precio * $cantidad
 
         ]);
 
     }
 
-    public function listarPorUsuario($usuario){
+    public function listarPorUsuario($usuario)
+    {
 
-        $sql="SELECT *
+        $sql = "SELECT *
 
             FROM pedidos
 
@@ -68,7 +73,7 @@ class Pedido{
 
             ORDER BY fecha DESC";
 
-        $consulta=$this->conexion->prepare($sql);
+        $consulta = $this->conexion->prepare($sql);
 
         $consulta->execute([$usuario]);
 
@@ -76,9 +81,10 @@ class Pedido{
 
     }
 
-    public function detallePedido($pedido){
+    public function detallePedido($pedido)
+    {
 
-        $sql="SELECT
+        $sql = "SELECT
 
                 d.*,
 
@@ -94,7 +100,7 @@ class Pedido{
 
             WHERE d.pedido_id=?";
 
-        $consulta=$this->conexion->prepare($sql);
+        $consulta = $this->conexion->prepare($sql);
 
         $consulta->execute([$pedido]);
 
@@ -102,9 +108,10 @@ class Pedido{
 
     }
 
-    public function listarTodos(){
+    public function listarTodos()
+    {
 
-        $sql="SELECT
+        $sql = "SELECT
 
                 p.*,
 
@@ -118,7 +125,7 @@ class Pedido{
 
             ORDER BY p.fecha DESC";
 
-        $consulta=$this->conexion->prepare($sql);
+        $consulta = $this->conexion->prepare($sql);
 
         $consulta->execute();
 
@@ -126,15 +133,16 @@ class Pedido{
 
     }
 
-    public function actualizarEstado($id,$estado){
+    public function actualizarEstado($id, $estado)
+    {
 
-        $sql="UPDATE pedidos
+        $sql = "UPDATE pedidos
 
             SET estado=?
 
             WHERE id=?";
 
-        $consulta=$this->conexion->prepare($sql);
+        $consulta = $this->conexion->prepare($sql);
 
         return $consulta->execute([
 

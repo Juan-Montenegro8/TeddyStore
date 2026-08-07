@@ -1,16 +1,16 @@
-document.addEventListener("DOMContentLoaded",cargarPedidos);
+document.addEventListener("DOMContentLoaded", cargarPedidos);
 
-async function cargarPedidos(){
+async function cargarPedidos() {
 
     const respuesta = await fetch("ajax/mis_pedidos.php");
 
     const pedidos = await respuesta.json();
 
-    let html="";
+    let html = "";
 
-    if(pedidos.length==0){
+    if (pedidos.length == 0) {
 
-        html=`
+        html = `
 
         <div class="alert alert-info">
 
@@ -20,15 +20,15 @@ async function cargarPedidos(){
 
         `;
 
-        document.getElementById("contenedorPedidos").innerHTML=html;
+        document.getElementById("contenedorPedidos").innerHTML = html;
 
         return;
 
     }
 
-    pedidos.forEach(pedido=>{
+    pedidos.forEach(pedido => {
 
-        html+=`
+        html += `
 
         <div class="card shadow-sm mb-4">
 
@@ -59,9 +59,9 @@ async function cargarPedidos(){
 
         `;
 
-        pedido.productos.forEach(producto=>{
+        pedido.productos.forEach(producto => {
 
-            html+=`
+            html += `
 
             <div class="d-flex align-items-center border-bottom py-2">
 
@@ -99,7 +99,7 @@ async function cargarPedidos(){
 
         });
 
-        html+=`
+        html += `
 
             <div class="text-end mt-3">
 
@@ -120,6 +120,6 @@ async function cargarPedidos(){
 
     });
 
-    document.getElementById("contenedorPedidos").innerHTML=html;
+    document.getElementById("contenedorPedidos").innerHTML = html;
 
 }

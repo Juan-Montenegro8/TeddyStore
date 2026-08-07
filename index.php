@@ -5,11 +5,11 @@ require_once "controllers/ProductoController.php";
 
 $productoController = new ProductoController($conexion);
 
-if(isset($_GET["buscar"]) && $_GET["buscar"]!=""){
+if (isset($_GET["buscar"]) && $_GET["buscar"] != "") {
 
     $productos = $productoController->buscar($_GET["buscar"]);
 
-}else{
+} else {
 
     $productos = $productoController->listar();
 

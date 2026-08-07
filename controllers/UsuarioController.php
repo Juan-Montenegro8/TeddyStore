@@ -1,36 +1,42 @@
 <?php
 
-require_once __DIR__."/../models/Usuario.php";
+require_once __DIR__ . "/../models/Usuario.php";
 
-class UsuarioController{
+class UsuarioController
+{
 
     private $modelo;
 
-    public function __construct($conexion){
+    public function __construct($conexion)
+    {
 
-        $this->modelo=new Usuario($conexion);
+        $this->modelo = new Usuario($conexion);
 
     }
 
-    public function registrar($datos){
+    public function registrar($datos)
+    {
 
         return $this->modelo->registrar($datos);
 
     }
 
-    public function login($email){
+    public function login($email)
+    {
 
         return $this->modelo->login($email);
 
     }
 
-    public function obtenerPorId($id){
+    public function obtenerPorId($id)
+    {
 
         return $this->modelo->obtenerPorId($id);
 
     }
 
-    public function actualizarPerfil($datos){
+    public function actualizarPerfil($datos)
+    {
 
         return $this->modelo->actualizarPerfil($datos);
 

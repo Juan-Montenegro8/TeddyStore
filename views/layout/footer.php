@@ -24,17 +24,7 @@
 
 <div class="toast-container position-fixed top-0 end-0 p-3">
 
-    <div
-
-        class="toast"
-
-        id="toastCarrito"
-
-        role="alert"
-
-        aria-live="assertive"
-
-        aria-atomic="true">
+    <div class="toast" id="toastCarrito" role="alert" aria-live="assertive" aria-atomic="true">
 
         <div class="toast-header">
 
@@ -44,23 +34,13 @@
 
             </strong>
 
-            <button
-
-                type="button"
-
-                class="btn-close"
-
-                data-bs-dismiss="toast">
+            <button type="button" class="btn-close" data-bs-dismiss="toast">
 
             </button>
 
         </div>
 
-        <div
-
-            class="toast-body"
-
-            id="toastMensaje">
+        <div class="toast-body" id="toastMensaje">
 
         </div>
 

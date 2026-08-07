@@ -15,13 +15,13 @@ $password = $_POST["password"];
 
 $usuario = $usuarioController->login($email);
 
-if(!$usuario){
+if (!$usuario) {
 
     echo json_encode([
 
-        "ok"=>false,
+        "ok" => false,
 
-        "mensaje"=>"Correo o contraseña incorrectos."
+        "mensaje" => "Correo o contraseña incorrectos."
 
     ]);
 
@@ -29,13 +29,13 @@ if(!$usuario){
 
 }
 
-if(!password_verify($password,$usuario["password"])){
+if (!password_verify($password, $usuario["password"])) {
 
     echo json_encode([
 
-        "ok"=>false,
+        "ok" => false,
 
-        "mensaje"=>"Correo o contraseña incorrectos."
+        "mensaje" => "Correo o contraseña incorrectos."
 
     ]);
 
@@ -43,22 +43,22 @@ if(!password_verify($password,$usuario["password"])){
 
 }
 
-$_SESSION["usuario"]=[
+$_SESSION["usuario"] = [
 
-    "id"=>$usuario["id"],
+    "id" => $usuario["id"],
 
-    "nombre"=>$usuario["nombre"],
+    "nombre" => $usuario["nombre"],
 
-    "email"=>$usuario["email"],
+    "email" => $usuario["email"],
 
-    "rol"=>$usuario["rol"]
+    "rol" => $usuario["rol"]
 
 ];
 
 echo json_encode([
 
-    "ok"=>true,
+    "ok" => true,
 
-    "mensaje"=>"Bienvenido ".$usuario["nombre"]
+    "mensaje" => "Bienvenido " . $usuario["nombre"]
 
 ]);

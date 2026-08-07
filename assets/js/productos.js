@@ -1,8 +1,8 @@
-document.addEventListener("DOMContentLoaded",()=>{
+document.addEventListener("DOMContentLoaded", () => {
 
-    document.querySelectorAll(".ver-producto").forEach(boton=>{
+    document.querySelectorAll(".ver-producto").forEach(boton => {
 
-        boton.addEventListener("click",()=>{
+        boton.addEventListener("click", () => {
 
             cargarProducto(boton.dataset.id);
 
@@ -14,9 +14,9 @@ document.addEventListener("DOMContentLoaded",()=>{
 
 let productoActual = null;
 
-async function cargarProducto(id){
+async function cargarProducto(id) {
 
-    const respuesta = await fetch("ajax/producto.php?id="+id);
+    const respuesta = await fetch("ajax/producto.php?id=" + id);
 
     const datos = await respuesta.json();
 
@@ -25,13 +25,13 @@ async function cargarProducto(id){
     const relacionados = datos.relacionados;
 
     document.getElementById("modalImagen").src =
-        "uploads/productos/"+producto.imagen;
+        "uploads/productos/" + producto.imagen;
 
     document.getElementById("modalNombre").innerHTML =
         producto.nombre;
 
     document.getElementById("modalPrecio").innerHTML =
-        "$"+Number(producto.precio).toLocaleString("es-CO");
+        "$" + Number(producto.precio).toLocaleString("es-CO");
 
     document.getElementById("modalCategoria").innerHTML =
         producto.categoria;
@@ -48,7 +48,7 @@ async function cargarProducto(id){
 
     let html = "";
 
-    relacionados.forEach(relacionado=>{
+    relacionados.forEach(relacionado => {
 
         html += `
             <div class="col-md-3 col-6 mb-3">
@@ -91,9 +91,9 @@ async function cargarProducto(id){
 
     document.getElementById("productosRelacionados").innerHTML = html;
 
-    document.querySelectorAll(".verRelacionado").forEach(boton=>{
+    document.querySelectorAll(".verRelacionado").forEach(boton => {
 
-        boton.addEventListener("click",()=>{
+        boton.addEventListener("click", () => {
 
             cargarProducto(boton.dataset.id);
 
@@ -104,12 +104,12 @@ async function cargarProducto(id){
 }
 
 document
-.getElementById("btnAgregarCarrito")
-.addEventListener("click",agregarCarrito);
+    .getElementById("btnAgregarCarrito")
+    .addEventListener("click", agregarCarrito);
 
-async function agregarCarrito(){
+async function agregarCarrito() {
 
-    if(productoActual == null){
+    if (productoActual == null) {
 
         return;
 
@@ -121,20 +121,20 @@ async function agregarCarrito(){
 
     let datos = new FormData();
 
-    datos.append("accion","agregar");
+    datos.append("accion", "agregar");
 
-    datos.append("id",productoActual);
+    datos.append("id", productoActual);
 
     datos.append(
         "cantidad",
         document.getElementById("cantidadProducto").value
     );
 
-    const respuesta = await fetch("ajax/carrito.php",{
+    const respuesta = await fetch("ajax/carrito.php", {
 
-        method:"POST",
+        method: "POST",
 
-        body:datos
+        body: datos
 
     });
 
@@ -158,7 +158,7 @@ async function agregarCarrito(){
 
     boton.innerHTML = "✔ Agregado";
 
-    setTimeout(()=>{
+    setTimeout(() => {
 
         boton.classList.remove("btn-success");
 
@@ -168,23 +168,23 @@ async function agregarCarrito(){
 
         boton.disabled = false;
 
-    },2000);
+    }, 2000);
 
 }
 
-document.getElementById("btnMas").addEventListener("click",()=>{
+document.getElementById("btnMas").addEventListener("click", () => {
 
-    let cantidad=document.getElementById("cantidadProducto");
+    let cantidad = document.getElementById("cantidadProducto");
 
     cantidad.value++;
 
 });
 
-document.getElementById("btnMenos").addEventListener("click",()=>{
+document.getElementById("btnMenos").addEventListener("click", () => {
 
-    let cantidad=document.getElementById("cantidadProducto");
+    let cantidad = document.getElementById("cantidadProducto");
 
-    if(cantidad.value>1){
+    if (cantidad.value > 1) {
 
         cantidad.value--;
 

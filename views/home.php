@@ -18,30 +18,30 @@
 
 <body>
 
-<?php include "layout/navbar.php"; ?>
+    <?php include "layout/navbar.php"; ?>
 
-<?php include "home/carousel.php"; ?>
+    <?php include "home/carousel.php"; ?>
 
-<?php include "home/categorias.php"; ?>
+    <?php include "home/categorias.php"; ?>
 
-<?php include "home/productos.php"; ?>
+    <?php include "home/productos.php"; ?>
 
-<?php include "home/oferta.php"; ?>
+    <?php include "home/oferta.php"; ?>
 
-<?php include "home/beneficios.php"; ?>
+    <?php include "home/beneficios.php"; ?>
 
-<?php include "home/testimonios.php"; ?>
+    <?php include "home/testimonios.php"; ?>
 
-<?php include "home/newsletter.php"; ?>
+    <?php include "home/newsletter.php"; ?>
 
-<?php include "modal/producto.php"; ?>
+    <?php include "modal/producto.php"; ?>
 
-<?php include "layout/footer.php"; ?>
+    <?php include "layout/footer.php"; ?>
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
 
-<script src="assets/js/app.js"></script>
-<script src="assets/js/productos.js"></script>
+    <script src="assets/js/app.js"></script>
+    <script src="assets/js/productos.js"></script>
 
 </body>
 

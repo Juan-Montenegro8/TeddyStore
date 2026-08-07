@@ -11,13 +11,13 @@ $productos = [];
 
 $total = 0;
 
-if(isset($_SESSION["carrito"])){
+if (isset($_SESSION["carrito"])) {
 
-    foreach($_SESSION["carrito"] as $id=>$cantidad){
+    foreach ($_SESSION["carrito"] as $id => $cantidad) {
 
         $producto = $productoController->obtenerPorId($id);
 
-        if($producto){
+        if ($producto) {
 
             $producto["cantidad"] = $cantidad;
 

@@ -1,18 +1,21 @@
 <?php
 
-class Usuario{
+class Usuario
+{
 
     private $conexion;
 
-    public function __construct($conexion){
+    public function __construct($conexion)
+    {
 
         $this->conexion = $conexion;
 
     }
 
-    public function registrar($datos){
+    public function registrar($datos)
+    {
 
-        $sql="INSERT INTO usuarios(
+        $sql = "INSERT INTO usuarios(
 
             nombre,
             email,
@@ -20,23 +23,24 @@ class Usuario{
 
         )VALUES(?,?,?)";
 
-        $consulta=$this->conexion->prepare($sql);
+        $consulta = $this->conexion->prepare($sql);
 
         return $consulta->execute([
 
             $datos["nombre"],
             $datos["email"],
-            password_hash($datos["password"],PASSWORD_DEFAULT)
+            password_hash($datos["password"], PASSWORD_DEFAULT)
 
         ]);
 
     }
 
-    public function login($email){
+    public function login($email)
+    {
 
-        $sql="SELECT * FROM usuarios WHERE email=?";
+        $sql = "SELECT * FROM usuarios WHERE email=?";
 
-        $consulta=$this->conexion->prepare($sql);
+        $consulta = $this->conexion->prepare($sql);
 
         $consulta->execute([$email]);
 
@@ -44,7 +48,8 @@ class Usuario{
 
     }
 
-    public function obtenerPorId($id){
+    public function obtenerPorId($id)
+    {
 
         $sql = "SELECT
 
@@ -67,7 +72,8 @@ class Usuario{
 
     }
 
-    public function actualizarPerfil($datos){
+    public function actualizarPerfil($datos)
+    {
 
         $sql = "UPDATE usuarios SET
 
@@ -90,6 +96,6 @@ class Usuario{
 
         ]);
 
-}
+    }
 
 }

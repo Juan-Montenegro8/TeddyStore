@@ -1,16 +1,16 @@
-document.addEventListener("DOMContentLoaded",cargar);
+document.addEventListener("DOMContentLoaded", cargar);
 
-async function cargar(){
+async function cargar() {
 
-    const respuesta=await fetch("../ajax/admin_pedidos.php");
+    const respuesta = await fetch("../ajax/admin_pedidos.php");
 
-    const pedidos=await respuesta.json();
+    const pedidos = await respuesta.json();
 
-    let html="";
+    let html = "";
 
-    pedidos.forEach(pedido=>{
+    pedidos.forEach(pedido => {
 
-        html+=`
+        html += `
 
         <tr>
 
@@ -26,15 +26,15 @@ async function cargar(){
                     class="form-select estado ${colorEstado(pedido.estado)}"
                     data-id="${pedido.id}">
 
-                    <option ${pedido.estado=="Pendiente"?"selected":""}>Pendiente</option>
+                    <option ${pedido.estado == "Pendiente" ? "selected" : ""}>Pendiente</option>
 
-                    <option ${pedido.estado=="Pagado"?"selected":""}>Pagado</option>
+                    <option ${pedido.estado == "Pagado" ? "selected" : ""}>Pagado</option>
 
-                    <option ${pedido.estado=="Enviado"?"selected":""}>Enviado</option>
+                    <option ${pedido.estado == "Enviado" ? "selected" : ""}>Enviado</option>
 
-                    <option ${pedido.estado=="Entregado"?"selected":""}>Entregado</option>
+                    <option ${pedido.estado == "Entregado" ? "selected" : ""}>Entregado</option>
 
-                    <option ${pedido.estado=="Cancelado"?"selected":""}>Cancelado</option>
+                    <option ${pedido.estado == "Cancelado" ? "selected" : ""}>Cancelado</option>
 
                 </select>
 
@@ -48,13 +48,13 @@ async function cargar(){
 
     });
 
-    document.getElementById("tablaPedidos").innerHTML=html;
+    document.getElementById("tablaPedidos").innerHTML = html;
 
 }
 
-document.addEventListener("change",async(e)=>{
+document.addEventListener("change", async (e) => {
 
-    if(!e.target.classList.contains("estado")){
+    if (!e.target.classList.contains("estado")) {
 
         return;
 
@@ -62,23 +62,23 @@ document.addEventListener("change",async(e)=>{
 
     const datos = new FormData();
 
-    datos.append("id",e.target.dataset.id);
+    datos.append("id", e.target.dataset.id);
 
-    datos.append("estado",e.target.value);
+    datos.append("estado", e.target.value);
 
-    await fetch("../ajax/actualizar_estado.php",{
+    await fetch("../ajax/actualizar_estado.php", {
 
-        method:"POST",
+        method: "POST",
 
-        body:datos
+        body: datos
 
     });
 
 });
 
-function colorEstado(estado){
+function colorEstado(estado) {
 
-    switch(estado){
+    switch (estado) {
 
         case "Pendiente":
 

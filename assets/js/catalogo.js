@@ -1,4 +1,4 @@
-document.addEventListener("DOMContentLoaded",()=>{
+document.addEventListener("DOMContentLoaded", () => {
 
     cargarProductos();
 
@@ -7,7 +7,7 @@ let paginaActual = 1;
 
 const LIMITE = 8;
 
-async function cargarProductos(){
+async function cargarProductos() {
 
     const buscar = document.getElementById("buscar").value;
 
@@ -17,7 +17,7 @@ async function cargarProductos(){
 
     const respuesta = await fetch(
 
-    `ajax/productos.php?buscar=${encodeURIComponent(buscar)}&categoria=${categoria}&orden=${orden}&pagina=${paginaActual}`
+        `ajax/productos.php?buscar=${encodeURIComponent(buscar)}&categoria=${categoria}&orden=${orden}&pagina=${paginaActual}`
 
     );
 
@@ -26,7 +26,7 @@ async function cargarProductos(){
     const productos = datos.productos;
 
     let html = "";
-    if(productos.length==0){
+    if (productos.length == 0) {
 
         document.getElementById("contenedorProductos").innerHTML = `
 
@@ -48,7 +48,7 @@ async function cargarProductos(){
 
     }
 
-    productos.forEach(producto=>{
+    productos.forEach(producto => {
 
         html += `
 
@@ -102,9 +102,9 @@ async function cargarProductos(){
 
     document.getElementById("contenedorProductos").innerHTML = html;
 
-    document.querySelectorAll(".ver-producto").forEach(boton=>{
+    document.querySelectorAll(".ver-producto").forEach(boton => {
 
-        boton.addEventListener("click",()=>{
+        boton.addEventListener("click", () => {
 
             cargarProducto(boton.dataset.id);
 
@@ -112,17 +112,17 @@ async function cargarProductos(){
 
     });
 
-    let paginas = Math.ceil(datos.total/LIMITE);
+    let paginas = Math.ceil(datos.total / LIMITE);
 
-    let botones="";
+    let botones = "";
 
-    for(let i=1;i<=paginas;i++){
+    for (let i = 1; i <= paginas; i++) {
 
-        botones+=`
+        botones += `
 
         <button
 
-            class="btn ${i==paginaActual?"btn-danger":"btn-outline-danger"} mx-1 pagina"
+            class="btn ${i == paginaActual ? "btn-danger" : "btn-outline-danger"} mx-1 pagina"
 
             data-pagina="${i}">
 
@@ -134,11 +134,11 @@ async function cargarProductos(){
 
     }
 
-    document.getElementById("paginacion").innerHTML=botones;
+    document.getElementById("paginacion").innerHTML = botones;
 
-    document.querySelectorAll(".pagina").forEach(boton=>{
+    document.querySelectorAll(".pagina").forEach(boton => {
 
-        boton.addEventListener("click",()=>{
+        boton.addEventListener("click", () => {
 
             paginaActual = boton.dataset.pagina;
 
@@ -150,7 +150,7 @@ async function cargarProductos(){
 
 }
 
-document.getElementById("buscar").addEventListener("keyup",()=>{
+document.getElementById("buscar").addEventListener("keyup", () => {
 
     paginaActual = 1;
 
@@ -158,7 +158,7 @@ document.getElementById("buscar").addEventListener("keyup",()=>{
 
 });
 
-document.getElementById("categoria").addEventListener("change",()=>{
+document.getElementById("categoria").addEventListener("change", () => {
 
     paginaActual = 1;
 
@@ -166,7 +166,7 @@ document.getElementById("categoria").addEventListener("change",()=>{
 
 });
 
-document.getElementById("orden").addEventListener("change",()=>{
+document.getElementById("orden").addEventListener("change", () => {
 
     paginaActual = 1;
 

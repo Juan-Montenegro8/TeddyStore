@@ -4,126 +4,102 @@
 
 <head>
 
-<meta charset="UTF-8">
+    <meta charset="UTF-8">
 
-<meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>Productos</title>
+    <title>Productos</title>
 
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
 
-<link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/style.css">
 
 </head>
 
 <body>
 
-<?php include "layout/navbar.php"; ?>
+    <?php include "layout/navbar.php"; ?>
 
-<div class="container py-5">
+    <div class="container py-5">
 
-<h1 class="fw-bold mb-5">
+        <h1 class="fw-bold mb-5">
 
-Todos nuestros peluches
+            Todos nuestros peluches
 
-</h1>
+        </h1>
 
-<div class="row mb-5">
+        <div class="row mb-5">
 
-<div class="col-lg-4">
+            <div class="col-lg-4">
 
-<input
+                <input type="text" class="form-control" id="buscar" placeholder="Buscar producto...">
 
-type="text"
+            </div>
 
-class="form-control"
+            <div class="col-lg-4">
 
-id="buscar"
+                <select class="form-select" id="categoria">
 
-placeholder="Buscar producto...">
+                    <option value="">
 
-</div>
+                        Todas las categorías
 
-<div class="col-lg-4">
+                    </option>
 
-<select
+                    <?php foreach ($categorias as $categoria) { ?>
 
-class="form-select"
+                        <option value="<?= $categoria["id"] ?>">
 
-id="categoria">
+                            <?= $categoria["nombre"] ?>
 
-<option value="">
+                        </option>
 
-Todas las categorías
+                    <?php } ?>
 
-</option>
+                </select>
 
-<?php foreach($categorias as $categoria){ ?>
+            </div>
 
-<option value="<?=$categoria["id"]?>">
+            <div class="col-lg-4">
 
-<?=$categoria["nombre"]?>
+                <select class="form-select" id="orden">
 
-</option>
+                    <option value="nombre">
 
-<?php } ?>
+                        Nombre
 
-</select>
+                    </option>
 
-</div>
+                    <option value="precio">
 
-<div class="col-lg-4">
+                        Precio
 
-<select
+                    </option>
 
-class="form-select"
+                </select>
 
-id="orden">
+            </div>
 
-<option value="nombre">
+        </div>
 
-Nombre
+        <div class="row" id="contenedorProductos">
 
-</option>
+        </div>
 
-<option value="precio">
+        <div class="d-flex justify-content-center mt-4" id="paginacion">
 
-Precio
+        </div>
 
-</option>
+    </div>
 
-</select>
+    <?php include "modal/producto.php"; ?>
 
-</div>
+    <?php include "layout/footer.php"; ?>
 
-</div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
 
-<div
-
-class="row"
-
-id="contenedorProductos">
-
-</div>
-
-<div
-
-class="d-flex justify-content-center mt-4"
-
-id="paginacion">
-
-</div>
-
-</div>
-
-<?php include "modal/producto.php"; ?>
-
-<?php include "layout/footer.php"; ?>
-
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
-
-<script src="assets/js/productos.js"></script>
-<script src="assets/js/catalogo.js"></script>
+    <script src="assets/js/productos.js"></script>
+    <script src="assets/js/catalogo.js"></script>
 </body>
 
 </html>

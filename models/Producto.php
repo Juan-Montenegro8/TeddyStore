@@ -1,16 +1,19 @@
 <?php
 
-class Producto{
+class Producto
+{
 
     private $conexion;
 
-    public function __construct($conexion){
+    public function __construct($conexion)
+    {
 
         $this->conexion = $conexion;
 
     }
 
-    public function listar(){
+    public function listar()
+    {
 
         $sql = "SELECT * FROM productos";
 
@@ -22,7 +25,8 @@ class Producto{
 
     }
 
-    public function listarCategorias(){
+    public function listarCategorias()
+    {
 
         $sql = "SELECT * FROM categorias WHERE estado = 1";
 
@@ -34,7 +38,8 @@ class Producto{
 
     }
 
-    public function guardar($datos){
+    public function guardar($datos)
+    {
 
         $sql = "INSERT INTO productos(
 
@@ -64,9 +69,10 @@ class Producto{
 
     }
 
-    public function listarAdmin(){
+    public function listarAdmin()
+    {
 
-        $sql="SELECT
+        $sql = "SELECT
 
                 p.*,
 
@@ -80,7 +86,7 @@ class Producto{
 
             ORDER BY p.id DESC";
 
-        $consulta=$this->conexion->prepare($sql);
+        $consulta = $this->conexion->prepare($sql);
 
         $consulta->execute();
 
@@ -88,16 +94,18 @@ class Producto{
 
     }
 
-    public function eliminar($id){
+    public function eliminar($id)
+    {
 
-        $sql="DELETE FROM productos WHERE id=?";
+        $sql = "DELETE FROM productos WHERE id=?";
 
-        $consulta=$this->conexion->prepare($sql);
+        $consulta = $this->conexion->prepare($sql);
 
         return $consulta->execute([$id]);
 
     }
-    public function buscarPorId($id){
+    public function buscarPorId($id)
+    {
 
         $sql = "SELECT * FROM productos WHERE id=?";
 
@@ -109,7 +117,8 @@ class Producto{
 
     }
 
-    public function actualizar($datos){
+    public function actualizar($datos)
+    {
 
         $sql = "UPDATE productos SET
 
@@ -138,7 +147,8 @@ class Producto{
 
     }
 
-    public function buscar($texto="", $categoria="", $orden="nombre"){
+    public function buscar($texto = "", $categoria = "", $orden = "nombre")
+    {
 
         $sql = "SELECT *
                 FROM productos
@@ -146,15 +156,15 @@ class Producto{
 
         $parametros = [];
 
-        if($texto!=""){
+        if ($texto != "") {
 
             $sql .= " AND nombre LIKE ?";
 
-            $parametros[] = "%".$texto."%";
+            $parametros[] = "%" . $texto . "%";
 
         }
 
-        if($categoria!=""){
+        if ($categoria != "") {
 
             $sql .= " AND categoria_id=?";
 
@@ -162,11 +172,11 @@ class Producto{
 
         }
 
-        if($orden=="precio"){
+        if ($orden == "precio") {
 
             $sql .= " ORDER BY precio ASC";
 
-        }else{
+        } else {
 
             $sql .= " ORDER BY nombre ASC";
 
@@ -180,7 +190,8 @@ class Producto{
 
     }
 
-    public function obtenerPorId($id){
+    public function obtenerPorId($id)
+    {
 
         $sql = "SELECT
                     p.*,
@@ -199,7 +210,8 @@ class Producto{
 
     }
 
-    public function relacionados($categoria,$id){
+    public function relacionados($categoria, $id)
+    {
 
         $sql = "SELECT *
                 FROM productos
@@ -209,15 +221,16 @@ class Producto{
 
         $consulta = $this->conexion->prepare($sql);
 
-        $consulta->execute([$categoria,$id]);
+        $consulta->execute([$categoria, $id]);
 
         return $consulta->fetchAll(PDO::FETCH_ASSOC);
 
     }
 
-    public function buscarPaginado($texto="",$categoria="",$orden="nombre",$pagina=1,$limite=8){
+    public function buscarPaginado($texto = "", $categoria = "", $orden = "nombre", $pagina = 1, $limite = 8)
+    {
 
-        $inicio = ($pagina-1)*$limite;
+        $inicio = ($pagina - 1) * $limite;
 
         $sql = "SELECT *
                 FROM productos
@@ -225,15 +238,15 @@ class Producto{
 
         $parametros = [];
 
-        if($texto!=""){
+        if ($texto != "") {
 
             $sql .= " AND nombre LIKE ?";
 
-            $parametros[] = "%".$texto."%";
+            $parametros[] = "%" . $texto . "%";
 
         }
 
-        if($categoria!=""){
+        if ($categoria != "") {
 
             $sql .= " AND categoria_id=?";
 
@@ -241,11 +254,11 @@ class Producto{
 
         }
 
-        if($orden=="precio"){
+        if ($orden == "precio") {
 
             $sql .= " ORDER BY precio ASC";
 
-        }else{
+        } else {
 
             $sql .= " ORDER BY nombre ASC";
 
@@ -261,7 +274,8 @@ class Producto{
 
     }
 
-    public function totalProductos($texto="",$categoria=""){
+    public function totalProductos($texto = "", $categoria = "")
+    {
 
         $sql = "SELECT COUNT(*) total
                 FROM productos
@@ -269,23 +283,23 @@ class Producto{
 
         $parametros = [];
 
-        if($texto!=""){
+        if ($texto != "") {
 
             $sql .= " AND nombre LIKE ?";
 
-            $parametros[]="%".$texto."%";
+            $parametros[] = "%" . $texto . "%";
 
         }
 
-        if($categoria!=""){
+        if ($categoria != "") {
 
             $sql .= " AND categoria_id=?";
 
-            $parametros[]=$categoria;
+            $parametros[] = $categoria;
 
         }
 
-        $consulta=$this->conexion->prepare($sql);
+        $consulta = $this->conexion->prepare($sql);
 
         $consulta->execute($parametros);
 
@@ -293,16 +307,17 @@ class Producto{
 
     }
 
-    public function descontarStock($id,$cantidad){
+    public function descontarStock($id, $cantidad)
+    {
 
-        $sql="UPDATE productos
+        $sql = "UPDATE productos
 
             SET stock=stock-?
 
             WHERE id=?
             AND stock>=?";
 
-        $consulta=$this->conexion->prepare($sql);
+        $consulta = $this->conexion->prepare($sql);
 
         $consulta->execute([
 
@@ -318,11 +333,12 @@ class Producto{
 
     }
 
-    public function obtenerPrecio($id){
+    public function obtenerPrecio($id)
+    {
 
-        $sql="SELECT precio FROM productos WHERE id=?";
+        $sql = "SELECT precio FROM productos WHERE id=?";
 
-        $consulta=$this->conexion->prepare($sql);
+        $consulta = $this->conexion->prepare($sql);
 
         $consulta->execute([$id]);
 

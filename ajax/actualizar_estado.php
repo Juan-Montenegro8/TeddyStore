@@ -17,6 +17,6 @@ $pedidoController->actualizarEstado(
 
 echo json_encode([
 
-    "ok"=>true
+    "ok" => true
 
 ]);

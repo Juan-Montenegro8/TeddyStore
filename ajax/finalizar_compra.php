@@ -8,13 +8,13 @@ require_once "../config/conexion.php";
 require_once "../controllers/PedidoController.php";
 require_once "../controllers/ProductoController.php";
 
-if(!isset($_SESSION["usuario"])){
+if (!isset($_SESSION["usuario"])) {
 
     echo json_encode([
 
-        "ok"=>false,
+        "ok" => false,
 
-        "mensaje"=>"Debe iniciar sesión."
+        "mensaje" => "Debe iniciar sesión."
 
     ]);
 
@@ -22,13 +22,13 @@ if(!isset($_SESSION["usuario"])){
 
 }
 
-if(empty($_SESSION["carrito"])){
+if (empty($_SESSION["carrito"])) {
 
     echo json_encode([
 
-        "ok"=>false,
+        "ok" => false,
 
-        "mensaje"=>"El carrito está vacío."
+        "mensaje" => "El carrito está vacío."
 
     ]);
 
@@ -36,21 +36,21 @@ if(empty($_SESSION["carrito"])){
 
 }
 
-$pedidoController=new PedidoController($conexion);
+$pedidoController = new PedidoController($conexion);
 
-$productoController=new ProductoController($conexion);
+$productoController = new ProductoController($conexion);
 
-try{
+try {
 
     $conexion->beginTransaction();
 
-    $total=0;
+    $total = 0;
 
-    foreach($_SESSION["carrito"] as $id=>$cantidad){
+    foreach ($_SESSION["carrito"] as $id => $cantidad) {
 
         $producto = $productoController->obtenerPorId($id);
 
-        if(!$producto){
+        if (!$producto) {
 
             throw new Exception("Producto no encontrado.");
 
@@ -62,29 +62,29 @@ try{
 
     $pedido =
 
-    $pedidoController->crear(
+        $pedidoController->crear(
 
-        $_SESSION["usuario"]["id"],
+            $_SESSION["usuario"]["id"],
 
-        $total
+            $total
 
-    );
+        );
 
-    foreach($_SESSION["carrito"] as $id=>$cantidad){
+    foreach ($_SESSION["carrito"] as $id => $cantidad) {
 
         $producto = $productoController->obtenerPorId($id);
 
-        if(!$producto){
+        if (!$producto) {
 
             throw new Exception("Producto no encontrado.");
 
         }
 
-        if($producto["stock"] < $cantidad){
+        if ($producto["stock"] < $cantidad) {
 
             throw new Exception(
 
-                "No hay stock suficiente de ".$producto["nombre"]
+                "No hay stock suficiente de " . $producto["nombre"]
 
             );
 
@@ -113,28 +113,28 @@ try{
     }
 
     $conexion->commit();
-    
+
     $_SESSION["ultimo_pedido"] = $pedido;
 
-    $_SESSION["carrito"]=[];
+    $_SESSION["carrito"] = [];
 
     echo json_encode([
 
-        "ok"=>true,
+        "ok" => true,
 
-        "mensaje"=>"Pedido realizado correctamente."
+        "mensaje" => "Pedido realizado correctamente."
 
     ]);
 
-}catch(Exception $e){
+} catch (Exception $e) {
 
     $conexion->rollBack();
 
     echo json_encode([
 
-        "ok"=>false,
+        "ok" => false,
 
-        "mensaje"=>$e->getMessage()
+        "mensaje" => $e->getMessage()
 
     ]);
 

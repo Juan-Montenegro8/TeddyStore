@@ -3,7 +3,7 @@
 require_once "config/conexion.php";
 require_once "controllers/ProductoController.php";
 
-if($_SERVER["REQUEST_METHOD"] == "POST"){
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     $nombre = $_POST["nombre"];
     $descripcion = $_POST["descripcion"];
@@ -13,27 +13,27 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
 
     $imagen = "";
 
-    if(isset($_FILES["imagen"]) && $_FILES["imagen"]["error"] == 0){
+    if (isset($_FILES["imagen"]) && $_FILES["imagen"]["error"] == 0) {
 
         $extension = pathinfo($_FILES["imagen"]["name"], PATHINFO_EXTENSION);
 
-        $imagen = uniqid().".".$extension;
+        $imagen = uniqid() . "." . $extension;
 
         move_uploaded_file(
             $_FILES["imagen"]["tmp_name"],
-            "uploads/productos/".$imagen
+            "uploads/productos/" . $imagen
         );
 
     }
 
     $datos = [
 
-        "categoria"=>$categoria,
-        "nombre"=>$nombre,
-        "descripcion"=>$descripcion,
-        "precio"=>$precio,
-        "stock"=>$stock,
-        "imagen"=>$imagen
+        "categoria" => $categoria,
+        "nombre" => $nombre,
+        "descripcion" => $descripcion,
+        "precio" => $precio,
+        "stock" => $stock,
+        "imagen" => $imagen
 
     ];
 
