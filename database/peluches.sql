@@ -89,3 +89,9 @@ CREATE TABLE tarifas_envio (
         REFERENCES municipios(id)
         ON DELETE CASCADE
 );
+
+ALTER TABLE usuarios
+ADD COLUMN google_id VARCHAR(255) NULL UNIQUE AFTER email;
+
+ALTER TABLE usuarios
+MODIFY password VARCHAR(255) NULL;

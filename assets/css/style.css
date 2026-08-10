@@ -236,3 +236,7 @@ footer {
     align-items: center;
 
 }
+
+#totalPagar {
+    transition: opacity 0.15s ease;
+}

@@ -6,34 +6,129 @@ async function login(e) {
 
     e.preventDefault();
 
-    const datos = new FormData(e.target);
+    const formulario = e.target;
 
-    const respuesta = await fetch("ajax/login.php", {
+    const boton = formulario.querySelector("button");
 
-        method: "POST",
+    boton.disabled = true;
 
-        body: datos
+    boton.innerHTML = "Ingresando...";
 
-    });
+    try {
 
-    const json = await respuesta.json();
+        const datos = new FormData(formulario);
 
-    document.getElementById("toastMensaje").innerHTML =
-        json.mensaje;
+        const respuesta = await fetch(
+            "ajax/login.php",
+            {
+                method: "POST",
+                body: datos
+            }
+        );
 
-    new bootstrap.Toast(
+        const json = await respuesta.json();
 
-        document.getElementById("toastCarrito")
+        document.getElementById("toastMensaje").innerText =
+            json.mensaje;
 
-    ).show();
+        const toast = new bootstrap.Toast(
+            document.getElementById("toastCarrito")
+        );
 
-    if (json.ok) {
+        toast.show();
+
+        if (!json.ok) {
+
+            boton.disabled = false;
+
+            boton.innerHTML = "Ingresar";
+
+            return;
+        }
 
         setTimeout(() => {
 
-            location.href = "index.php";
+            window.location.href = "index.php";
 
-        }, 1200);
+        }, 1000);
+
+    } catch (error) {
+
+        console.error(error);
+
+        document.getElementById("toastMensaje").innerText =
+            "Ocurrió un error al iniciar sesión.";
+
+        new bootstrap.Toast(
+            document.getElementById("toastCarrito")
+        ).show();
+
+        boton.disabled = false;
+
+        boton.innerHTML = "Ingresar";
+
+    }
+
+}
+
+async function handleGoogleCredential(response) {
+
+    try {
+
+        const datos = new FormData();
+
+        datos.append(
+            "credential",
+            response.credential
+        );
+
+        const respuesta = await fetch(
+            "ajax/google_login.php",
+            {
+                method: "POST",
+                body: datos
+            }
+        );
+
+        const json = await respuesta.json();
+
+        console.log(
+            "Respuesta Google:",
+            json
+        );
+
+        document.getElementById("toastMensaje").innerText =
+            json.mensaje;
+
+        new bootstrap.Toast(
+            document.getElementById("toastCarrito")
+        ).show();
+
+        if (!json.ok) {
+
+            return;
+
+        }
+
+        setTimeout(() => {
+
+            window.location.href = "index.php";
+
+        }, 1000);
+
+    } catch (error) {
+
+        console.error(
+            "Error Google:",
+            error
+        );
+
+        document.getElementById("toastMensaje").innerText =
+            "Ocurrió un error al iniciar sesión con Google.";
+
+        new bootstrap.Toast(
+            document.getElementById("toastCarrito")
+        ).show();
 
     }
 

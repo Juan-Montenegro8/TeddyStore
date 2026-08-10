@@ -199,7 +199,7 @@
 
                             <span>Total</span>
 
-                            <span class="text-danger" id="totalPagar">
+                            <span class="text-danger" id="totalPagar" data-subtotal="<?= $total ?>">
 
                                 $<?= number_format($totalPagar, 0, ",", ".") ?>
 

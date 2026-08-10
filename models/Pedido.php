@@ -12,33 +12,60 @@ class Pedido
 
     }
 
-    public function crear($usuario, $total)
+    public function crear($datos)
     {
+        $this->conexion->beginTransaction();
+        try {
+            $sql = "INSERT INTO pedidos(
+        usuario_id,
+        nombre_completo,
+        correo,
+        celular,
+        departamento_id,
+        municipio_id,
+        barrio,
+        direccion,
+        observaciones,
+        subtotal,
+        envio,
+        total,
+        estado,
+        mercadopago_payment_id
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
 
-        $sql = "INSERT INTO pedidos(
+            $consulta = $this->conexion->prepare($sql);
 
-            usuario_id,
-            total
+            $consulta->execute([
+                $datos["usuario_id"],
+                $datos["nombre_completo"],
+                $datos["correo"],
+                $datos["celular"],
+                $datos["departamento_id"],
+                $datos["municipio_id"],
+                $datos["barrio"],
+                $datos["direccion"],
+                $datos["observaciones"],
+                $datos["subtotal"],
+                $datos["envio"],
+                $datos["total"],
+                "Pendiente",
+                $datos["mercadopago_payment_id"]
+            ]);
 
-        )VALUES(?,?)";
-
-        $consulta = $this->conexion->prepare($sql);
-
-        $consulta->execute([
-
-            $usuario,
-            $total
-
-        ]);
-
-        return $this->conexion->lastInsertId();
-
+            return $this->conexion->lastInsertId();
+        } catch (Exception $e) {
+            $this->conexion->rollback();
+            throw $e;
+        }
     }
 
     public function detalle($pedido, $producto, $cantidad, $precio)
     {
 
-        $sql = "INSERT INTO detalle_pedido(
+        $this->conexion->beginTransaction();
+
+        try {
+            $sql = "INSERT INTO detalle_pedido(
 
             pedido_id,
             producto_id,
@@ -48,18 +75,25 @@ class Pedido
 
         )VALUES(?,?,?,?,?)";
 
-        $consulta = $this->conexion->prepare($sql);
+            $consulta = $this->conexion->prepare($sql);
 
-        return $consulta->execute([
+            return $consulta->execute([
 
-            $pedido,
-            $producto,
-            $cantidad,
-            $precio,
-            $precio * $cantidad
+                $pedido,
+                $producto,
+                $cantidad,
+                $precio,
+                $precio * $cantidad
 
-        ]);
+            ]);
+            $conexion->commit();
 
+        } catch (Exception $e) {
+
+            $this->conexion->rollBack();
+
+            throw $e;
+        }
     }
 
     public function listarPorUsuario($usuario)
@@ -152,6 +186,36 @@ class Pedido
 
         ]);
 
+    }
+
+    public function buscarPorId($id)
+    {
+        $sql = "SELECT *
+            FROM pedidos
+            WHERE id=?";
+
+        $consulta = $this->conexion->prepare($sql);
+
+        $consulta->execute([$id]);
+
+        return $consulta->fetch(PDO::FETCH_ASSOC);
+    }
+
+
+    public function actualizarPago($id, $paymentId, $estado)
+    {
+        $sql = "UPDATE pedidos
+            SET mercadopago_payment_id=?,
+                estado=?
+            WHERE id=?";
+
+        $consulta = $this->conexion->prepare($sql);
+
+        return $consulta->execute([
+            $paymentId,
+            $estado,
+            $id
+        ]);
     }
 
 }

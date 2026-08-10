@@ -98,4 +98,85 @@ class Usuario
 
     }
 
+    public function obtenerPorGoogleId($googleId)
+    {
+        $sql = "SELECT *
+            FROM usuarios
+            WHERE google_id=?";
+
+        $consulta = $this->conexion->prepare($sql);
+
+        $consulta->execute([$googleId]);
+
+        return $consulta->fetch(PDO::FETCH_ASSOC);
+    }
+
+    public function registrarGoogle($datos)
+    {
+        $sql = "INSERT INTO usuarios(
+                nombre,
+                email,
+                google_id,
+                password
+            )
+            VALUES(?,?,?,?)";
+
+        $consulta = $this->conexion->prepare($sql);
+
+        return $consulta->execute([
+            $datos["nombre"],
+            $datos["email"],
+            $datos["google_id"],
+            $datos["password"]
+        ]);
+    }
+
+    public function crearTokenRecuperacion($usuarioId, $token, $expira)
+    {
+        $sql = "INSERT INTO recuperacion_password(
+                usuario_id,
+                token,
+                expira
+            )
+            VALUES (?, ?, ?)";
+
+        $consulta = $this->conexion->prepare($sql);
+
+        return $consulta->execute([
+            $usuarioId,
+            $token,
+            $expira
+        ]);
+    }
+
+    public function invalidarTokensRecuperacion($usuarioId)
+    {
+        $sql = "UPDATE recuperacion_password
+            SET usado = 1
+            WHERE usuario_id = ?
+            AND usado = 0";
+
+        $consulta = $this->conexion->prepare($sql);
+
+        return $consulta->execute([
+            $usuarioId
+        ]);
+    }
+
+    public function buscarPorEmail($email)
+    {
+        $sql = "SELECT
+                id,
+                nombre,
+                email
+            FROM usuarios
+            WHERE email = ?";
+
+        $consulta = $this->conexion->prepare($sql);
+
+        $consulta->execute([$email]);
+
+        return $consulta->fetch(PDO::FETCH_ASSOC);
+    }
+
 }

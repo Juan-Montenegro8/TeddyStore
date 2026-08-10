@@ -14,11 +14,9 @@ class PedidoController
 
     }
 
-    public function crear($usuario, $total)
+    public function crear($datos)
     {
-
-        return $this->modelo->crear($usuario, $total);
-
+        return $this->modelo->crear($datos);
     }
 
     public function detalle($pedido, $producto, $cantidad, $precio)
@@ -67,6 +65,21 @@ class PedidoController
 
         );
 
+    }
+
+    public function buscarPorId($id)
+    {
+        return $this->modelo->buscarPorId($id);
+    }
+
+
+    public function actualizarPago($id, $paymentId, $estado)
+    {
+        return $this->modelo->actualizarPago(
+            $id,
+            $paymentId,
+            $estado
+        );
     }
 
 }

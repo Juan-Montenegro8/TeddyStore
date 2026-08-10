@@ -11,6 +11,7 @@ use MercadoPago\Exceptions\MPApiException;
 require_once "../config/conexion.php";
 require_once "../config/mercadopago.php";
 require_once "../controllers/ProductoController.php";
+require_once "../controllers/PedidoController.php";
 
 if (!isset($_SESSION["usuario"])) {
 
@@ -73,11 +74,127 @@ try {
 
     }
 
+    $municipioId = (int) ($_POST["municipio_id"] ?? 0);
+
+    if ($municipioId <= 0) {
+
+        throw new Exception(
+            "Debe seleccionar un municipio."
+        );
+
+    }
+
+    $sql = "SELECT precio
+        FROM tarifas_envio
+        WHERE municipio_id = ?";
+
+    $stmt = $conexion->prepare($sql);
+
+    $stmt->execute([$municipioId]);
+
+    $tarifa = $stmt->fetch(PDO::FETCH_ASSOC);
+
+    if (!$tarifa) {
+
+        throw new Exception(
+            "No existe una tarifa de envío para el municipio seleccionado."
+        );
+
+    }
+
+    $envio = (float) $tarifa["precio"];
+
+    $subtotal = 0;
+
+    foreach ($_SESSION["carrito"] as $id => $cantidad) {
+
+        $producto = $productoController->obtenerPorId($id);
+
+        if (!$producto) {
+            throw new Exception("Producto no encontrado.");
+        }
+
+        $subtotal += $producto["precio"] * $cantidad;
+    }
+
+    $total = $subtotal + $envio;
+
+    $departamentoId = (int) ($_POST["departamento_id"] ?? 0);
+    $municipioId = (int) ($_POST["municipio_id"] ?? 0);
+
+    $nombre = trim($_POST["nombre"] ?? "");
+    $celular = trim($_POST["telefono"] ?? "");
+    $barrio = trim($_POST["barrio"] ?? "");
+    $direccion = trim($_POST["direccion"] ?? "");
+    $observaciones = trim($_POST["observaciones"] ?? "");
+
+    if (
+        $departamentoId <= 0 ||
+        $municipioId <= 0 ||
+        $nombre === "" ||
+        $celular === "" ||
+        $direccion === ""
+    ) {
+        throw new Exception(
+            "Debe completar todos los datos de envío."
+        );
+    }
+
+    $pedidoController = new PedidoController($conexion);
+
+    $pedido = $pedidoController->crear([
+
+        "usuario_id" => $_SESSION["usuario"]["id"],
+
+        "nombre_completo" => $nombre,
+
+        "correo" => $_SESSION["usuario"]["email"],
+
+        "celular" => $celular,
+
+        "departamento_id" => $departamentoId,
+
+        "municipio_id" => $municipioId,
+
+        "barrio" => $barrio,
+
+        "direccion" => $direccion,
+
+        "observaciones" => $observaciones,
+
+        "subtotal" => $subtotal,
+
+        "envio" => $envio,
+
+        "total" => $total,
+
+        "mercadopago_payment_id" => null
+
+    ]);
+
+    foreach ($_SESSION["carrito"] as $id => $cantidad) {
+
+        $producto = $productoController->obtenerPorId($id);
+
+        if (!$producto) {
+            throw new Exception(
+                "Producto no encontrado."
+            );
+        }
+
+        $pedidoController->detalle(
+            $pedido,
+            $id,
+            $cantidad,
+            $producto["precio"]
+        );
+    }
+
     $client = new MercadoPago\Client\Preference\PreferenceClient();
 
-    $envio = 12000;
-
     $preference = $client->create([
+
+        "external_reference" => (string) $pedido,
 
         "items" => $items,
 

@@ -42,4 +42,34 @@ class UsuarioController
 
     }
 
+    public function obtenerPorGoogleId($googleId)
+    {
+        return $this->modelo->obtenerPorGoogleId($googleId);
+    }
+
+    public function registrarGoogle($datos)
+    {
+        return $this->modelo->registrarGoogle($datos);
+    }
+
+    public function crearTokenRecuperacion($usuarioId, $token, $expira)
+    {
+        return $this->modelo->crearTokenRecuperacion(
+            $usuarioId,
+            $token,
+            $expira
+        );
+    }
+
+    public function invalidarTokensRecuperacion($usuarioId)
+    {
+        return $this->modelo->invalidarTokensRecuperacion(
+            $usuarioId
+        );
+    }
+
+    public function buscarPorEmail($email)
+    {
+        return $this->modelo->buscarPorEmail($email);
+    }
 }

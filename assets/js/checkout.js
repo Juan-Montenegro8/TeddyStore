@@ -169,8 +169,16 @@ municipio.addEventListener("change", async () => {
 
         const total = subtotal + precioEnvio;
 
-        totalPagar.innerHTML =
-            "$" + total.toLocaleString("es-CO");
+        totalPagar.style.opacity = "0.4";
+
+        setTimeout(() => {
+
+            totalPagar.innerHTML =
+                "$" + total.toLocaleString("es-CO");
+
+            totalPagar.style.opacity = "1";
+
+        }, 150);
 
     } catch (error) {
 
